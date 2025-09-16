@@ -3,10 +3,15 @@ from pymongo import MongoClient
 from dotenv import load_dotenv
 import os
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.api.v1.routers import auth as auth_router, users as users_router, password_reset as password_reset_router
+ 
 load_dotenv()
-
+ 
 app = FastAPI()
+
+app.include_router(auth_router.router, prefix="/api/v1/auth", tags=["auth"])
+app.include_router(users_router.router, prefix="/api/v1/users", tags=["users"])
+app.include_router(password_reset_router.router, prefix="/api/v1/password-reset", tags=["password-reset"])
 
 origins = [
     "http://localhost:3000",
